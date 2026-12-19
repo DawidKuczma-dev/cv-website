@@ -1,55 +1,106 @@
 export function initSliders() {
-  // pobieramy wszystkie slidery na stronie
   const containers = document.querySelectorAll('.projects__images');
-  let activeContainer = null; // aktualnie przeciągany slider
+  const sliderContainers = Array.from(containers).filter(
+    (container) =>
+      container.querySelector('.projects__second') && container.querySelector('.projects__handle')
+  );
+  let activeState = null;
 
-  // funkcja ustawiająca pozycję handle i szerokość górnego obrazka
-  function setPosFromClientX(container, clientX) {
-    const rect = container.getBoundingClientRect();
-    let offset = clientX - rect.left; // odległość kursora od lewej kontenera
-    offset = Math.max(0, Math.min(offset, rect.width)); // ograniczamy do szerokości kontenera
-    const percent = (offset / rect.width) * 100;
-    container.style.setProperty('--pos', `${percent}%`); // ustawiamy zmienną CSS
+  function clampPercent(value) {
+    return Math.max(0, Math.min(100, value));
   }
 
-  // funkcja ustawiająca wysokość kontenera zgodnie z proporcjami obrazka
+  function setPosPercent(container, handle, percent) {
+    const clamped = clampPercent(percent);
+    const rounded = Math.round(clamped);
+    container.style.setProperty('--pos', `${clamped}%`);
+    container.dataset.pos = String(clamped);
+    handle.setAttribute('aria-valuenow', String(rounded));
+    handle.setAttribute('aria-valuetext', `${rounded}%`);
+  }
+
+  function setPosFromClientX(container, handle, clientX) {
+    const rect = container.getBoundingClientRect();
+    if (!rect.width) return;
+    const percent = ((clientX - rect.left) / rect.width) * 100;
+    setPosPercent(container, handle, percent);
+  }
+
   function fixHeight(container, firstImg) {
-    if (!firstImg.naturalWidth) return;
+    if (!firstImg || !firstImg.naturalWidth) return;
     const w = container.clientWidth;
     const h = w * (firstImg.naturalHeight / firstImg.naturalWidth);
     container.style.height = `${h}px`;
   }
 
-  containers.forEach((container) => {
-    const firstImg = container.querySelector('.projects__first');
-    container.style.setProperty('--pos', '50%'); // startowa pozycja suwaka (50%)
+  function stopDragging() {
+    activeState = null;
+  }
 
-    // ustawienie wysokości po załadowaniu obrazka
+  sliderContainers.forEach((container) => {
+    const firstImg = container.querySelector('.projects__first');
+    const handle = container.querySelector('.projects__handle');
+    if (!firstImg || !handle) return;
+
+    container.classList.add('projects__images--slider');
+    setPosPercent(container, handle, 50);
+
     if (firstImg.complete) fixHeight(container, firstImg);
     else firstImg.addEventListener('load', () => fixHeight(container, firstImg));
 
-    // obsługa rozpoczęcia przeciągania
     container.addEventListener('pointerdown', (e) => {
-      activeContainer = container;
-      setPosFromClientX(container, e.clientX);
-      e.preventDefault(); // zapobiegamy przypadkowemu zaznaczeniu tekstu lub scrollowi
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      activeState = { container, handle };
+      setPosFromClientX(container, handle, e.clientX);
+      e.preventDefault();
+    });
+
+    handle.addEventListener('keydown', (e) => {
+      const current = Number(container.dataset.pos ?? 50);
+      const step = e.shiftKey ? 10 : 5;
+      let next = null;
+
+      switch (e.key) {
+        case 'ArrowLeft':
+        case 'ArrowDown':
+          next = current - step;
+          break;
+        case 'ArrowRight':
+        case 'ArrowUp':
+          next = current + step;
+          break;
+        case 'PageDown':
+          next = current - 10;
+          break;
+        case 'PageUp':
+          next = current + 10;
+          break;
+        case 'Home':
+          next = 0;
+          break;
+        case 'End':
+          next = 100;
+          break;
+        default:
+          return;
+      }
+
+      e.preventDefault();
+      setPosPercent(container, handle, next);
     });
   });
 
-  // przesuwanie suwaka (dla aktywnego slidera)
   window.addEventListener('pointermove', (e) => {
-    if (!activeContainer) return;
-    setPosFromClientX(activeContainer, e.clientX);
+    if (!activeState) return;
+    setPosFromClientX(activeState.container, activeState.handle, e.clientX);
   });
 
-  // zakończenie przeciągania
-  window.addEventListener('pointerup', () => {
-    activeContainer = null;
-  });
+  window.addEventListener('pointerup', stopDragging);
+  window.addEventListener('pointercancel', stopDragging);
+  window.addEventListener('blur', stopDragging);
 
-  // zmiana rozmiaru okna – dopasowanie wysokości wszystkich sliderów
   window.addEventListener('resize', () => {
-    containers.forEach((container) => {
+    sliderContainers.forEach((container) => {
       const firstImg = container.querySelector('.projects__first');
       fixHeight(container, firstImg);
     });
