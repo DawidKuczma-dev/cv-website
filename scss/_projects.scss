@@ -12,22 +12,27 @@
     flex-direction: column;
     @media (min-width: 1024px) {
       width: 100%;
-      &:last-child {
-        grid-column: 1 / -1;
-        justify-self: center;
-        width: 50%;
-      }
     }
   }
   &__images {
     --pos: 50%;
     position: relative;
     width: 100%;
-    min-height: 180px;
+    aspect-ratio: 16 / 10;
+    flex-shrink: 0;
     background-color: $color-gradient;
     border: 1px solid rgba($color-text-secondary, 0.2);
     border-radius: 8px;
     overflow: hidden;
+
+    &--diagram {
+      background-color: #0b1120; // dopasuj pod hex tła diagramu, jeśli będzie widać lekkie paski po bokach
+
+      .projects__first {
+        object-fit: contain;
+        object-position: center;
+      }
+    }
 
     &--slider {
       touch-action: none;
@@ -39,20 +44,18 @@
       }
     }
   }
-  &__first {
-    display: block;
-    width: 100%;
-    height: auto;
-    user-select: none;
-    pointer-events: none;
-  }
+  &__first,
   &__second {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
+    user-select: none;
     pointer-events: none;
+  }
+  &__second {
     clip-path: inset(0 0 0 calc(var(--pos)));
   }
   &__handle {

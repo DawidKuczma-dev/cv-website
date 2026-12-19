@@ -6,7 +6,7 @@
     <link rel="icon" href="assets/images/favicon.ico" />
     <meta
       name="description"
-      content="CV Dawida Kuczmy – Junior Full-Stack Developer. Projekty: job-tracker (FastAPI, React, TypeScript), it-market-etl (Python, PostgreSQL, pytest) oraz Portfolio."
+      content="CV Dawida Kuczmy - Junior Full-Stack Developer. Projekty: job-tracker (FastAPI, React, TypeScript), it-market-etl (Python, PostgreSQL, pytest) oraz Portfolio."
     />
 
     <title>CV | Dawid Kuczma - Junior Full-Stack Developer</title>
@@ -265,7 +265,7 @@
           </article>
 
           <article class="projects__item">
-            <div class="projects__images">
+            <div class="projects__images projects__images--diagram">
               <img
                 src="assets/images/it-market-etl.png"
                 alt="it-market-etl – schemat pipeline'u i wyniki testów"
@@ -310,7 +310,63 @@
               </a>
             </div>
           </article>
-
+          <article class="projects__item">
+            <div class="projects__images">
+              <img
+                src="assets/images/CountryExplorer1.png"
+                alt="Country Explorer – widok listy państw"
+                data-i18n-attr="alt:projects.country.alt1"
+                class="projects__first"
+                draggable="false"
+              />
+              <img
+                src="assets/images/CountryExplorer2.png"
+                alt="Country Explorer – widok szczegółów wybranego państwa"
+                data-i18n-attr="alt:projects.country.alt2"
+                class="projects__second"
+                draggable="false"
+              />
+              <div
+                class="projects__handle"
+                role="slider"
+                tabindex="0"
+                aria-orientation="horizontal"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="50"
+                aria-label="Porównanie zrzutów ekranu projektu Country Explorer"
+                data-i18n-attr="aria-label:projects.country.sliderLabel"
+              ></div>
+            </div>
+            <h3 class="projects__name">Country Explorer</h3>
+            <p class="projects__desc" data-i18n="projects.country.desc">
+              Przeglądarka państw oparta na REST API z wyszukiwaniem, filtrowaniem po regionach,
+              sortowaniem i osobnym widokiem szczegółów dla każdego kraju.
+            </p>
+            <ul class="projects__tech">
+              <li>React</li>
+              <li>REST API</li>
+              <li>CSS</li>
+            </ul>
+            <div class="projects__links">
+              <a
+                href="https://dawidkuczma-dev.github.io/react-rest-countries/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="projects.demoLink"
+              >
+                Zobacz projekt
+              </a>
+              <a
+                href="https://github.com/DawidKuczma-dev/react-rest-countries"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="projects.sourceLink"
+              >
+                Kod źródłowy
+              </a>
+            </div>
+          </article>
           <article class="projects__item">
             <div class="projects__images">
               <img
@@ -341,7 +397,7 @@
             </div>
             <h3 class="projects__name">Portfolio</h3>
             <p class="projects__desc" data-i18n="projects.portfolio.desc">
-              Strona zbiorcza ze starszymi projektami webowymi i eksperymentami w Canvas, SCSS i
+              Strona zbiorcza z moimi projektami i animowanym tłem zbudowanym w Canvas, SCSS i
               czystym JavaScripcie.
             </p>
             <ul class="projects__tech">

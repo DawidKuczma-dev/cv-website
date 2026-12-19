@@ -26,27 +26,16 @@ export function initSliders() {
     setPosPercent(container, handle, percent);
   }
 
-  function fixHeight(container, firstImg) {
-    if (!firstImg || !firstImg.naturalWidth) return;
-    const w = container.clientWidth;
-    const h = w * (firstImg.naturalHeight / firstImg.naturalWidth);
-    container.style.height = `${h}px`;
-  }
-
   function stopDragging() {
     activeState = null;
   }
 
   sliderContainers.forEach((container) => {
-    const firstImg = container.querySelector('.projects__first');
     const handle = container.querySelector('.projects__handle');
-    if (!firstImg || !handle) return;
+    if (!handle) return;
 
     container.classList.add('projects__images--slider');
     setPosPercent(container, handle, 50);
-
-    if (firstImg.complete) fixHeight(container, firstImg);
-    else firstImg.addEventListener('load', () => fixHeight(container, firstImg));
 
     container.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -98,11 +87,4 @@ export function initSliders() {
   window.addEventListener('pointerup', stopDragging);
   window.addEventListener('pointercancel', stopDragging);
   window.addEventListener('blur', stopDragging);
-
-  window.addEventListener('resize', () => {
-    sliderContainers.forEach((container) => {
-      const firstImg = container.querySelector('.projects__first');
-      fixHeight(container, firstImg);
-    });
-  });
 }

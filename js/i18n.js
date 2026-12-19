@@ -41,8 +41,13 @@ const translations = {
     'projects.etl.desc':
       'Pipeline ETL w Pythonie, który zbiera oferty IT z 4 API (Remotive, JustJoin.it, Solid.jobs, Jobicy) i przelicza stawki na PLN przez API NBP. Radzi sobie z błędami połączenia (retry) i zapisuje dane do PostgreSQL bez duplikatów. Środowisko stoi w Dockerze, a 62 testy w pytest sprawdzają parsowanie stawek, retry i migracje (plus Ruff i CI w GitHub Actions).',
     'projects.etl.alt1': "it-market-etl – schemat pipeline'u i wyniki testów",
+    'projects.country.desc':
+      'Przeglądarka państw oparta na REST API z wyszukiwaniem, filtrowaniem po regionach, sortowaniem i osobnym widokiem szczegółów dla każdego kraju.',
+    'projects.country.alt1': 'Country Explorer – widok listy państw',
+    'projects.country.alt2': 'Country Explorer – widok szczegółów wybranego państwa',
+    'projects.country.sliderLabel': 'Porównanie zrzutów ekranu projektu Country Explorer',
     'projects.portfolio.desc':
-      'Strona zbiorcza ze starszymi projektami webowymi i eksperymentami w Canvas, SCSS i czystym JavaScripcie.',
+      'Strona zbiorcza z moimi projektami i animowanym tłem zbudowanym w Canvas, SCSS i czystym JavaScripcie.',
     'projects.portfolio.alt1': 'Portfolio – widok główny z siatką projektów',
     'projects.portfolio.alt2': 'Portfolio – interaktywny widok menu projektów',
     'projects.portfolio.sliderLabel': 'Porównanie zrzutów ekranu projektu Portfolio',
@@ -97,8 +102,13 @@ const translations = {
     'projects.etl.desc':
       'Python ETL pipeline that pulls IT job listings from 4 APIs (Remotive, JustJoin.it, Solid.jobs, Jobicy) and converts salaries to PLN via the NBP API. Handles connection errors with retries and writes to PostgreSQL without duplicates. The environment runs in Docker, and 62 pytest tests cover salary parsing, retries, and migrations (plus Ruff and GitHub Actions CI).',
     'projects.etl.alt1': 'it-market-etl – pipeline diagram and test results',
+    'projects.country.desc':
+      'Country browser powered by a REST API, featuring search, region filtering, sorting, and a dedicated detail view for each country.',
+    'projects.country.alt1': 'Country Explorer – countries list view',
+    'projects.country.alt2': 'Country Explorer – selected country details view',
+    'projects.country.sliderLabel': 'Compare Country Explorer screenshots',
     'projects.portfolio.desc':
-      'A hub page with earlier web projects and experiments in Canvas, SCSS, and vanilla JavaScript.',
+      'A hub page showcasing my projects, featuring an animated background built with Canvas, SCSS, and vanilla JavaScript.',
     'projects.portfolio.alt1': 'Portfolio – main project grid view',
     'projects.portfolio.alt2': 'Portfolio – interactive project menu view',
     'projects.portfolio.sliderLabel': 'Compare Portfolio screenshots',
