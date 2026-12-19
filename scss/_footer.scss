@@ -1,16 +1,49 @@
 .footer {
   margin-top: $space-md;
-  &__title {
+  padding-bottom: $space-md;
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    font-family: $font-secondary;
+    font-size: $fs-xs;
+    color: $color-text-secondary;
     text-align: center;
-    font-size: $fs-rg;
   }
+
+  &__sep {
+    opacity: 0.5;
+  }
+
+  &__email {
+    color: $color-text-primary;
+    user-select: text;
+    border-bottom: 1px solid rgba($color-highlight, 0.5);
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+
+    &:hover {
+      color: $color-highlight;
+      border-color: $color-highlight;
+    }
+  }
+
   .socials {
     @include socials-base;
+    justify-content: center;
+    gap: $space-md;
+    margin-top: $space-sm;
+
     &__item {
-      width: 10%;
-      @media (min-width: 1024px) {
-        width: 7%;
-      }
+      width: 2.2rem;
+      height: 2.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
   }
 }

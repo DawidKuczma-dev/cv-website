@@ -1,19 +1,33 @@
 .education {
   @include section;
+  padding-bottom: $space-md;
+
+  &__item {
+    padding-bottom: $space-xs;
+  }
   &__school {
     font-size: $fs-ms;
   }
   &__date {
+    display: block;
     font-size: $fs-sm;
+    margin: 0.3rem 0;
   }
   &__details {
     font-family: $font-secondary;
     color: $color-text-secondary;
     opacity: 0;
-    transform: translateY(-50px);
+    transform: translateY(-16px);
+  }
+  &__compact {
+    font-family: $font-secondary;
+    font-size: $fs-xs;
+    color: $color-text-secondary;
+    padding-top: $space-xs;
+    border-top: 1px solid rgba($color-text-secondary, 0.25);
   }
   &.in-view &__details {
-    animation: FadeInDown 1s ease-out forwards;
+    animation: FadeInDown 0.7s ease-out forwards;
   }
 }
 

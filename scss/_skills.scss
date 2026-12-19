@@ -1,95 +1,79 @@
 .skills {
-  display: flex;
-  justify-content: space-between;
-  text-align: center;
-  flex-wrap: wrap;
-  padding-bottom: $space-xxxs;
-  overflow: hidden;
-  @media (min-width: 1024px) {
+  @include section;
+  padding-bottom: $space-md;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-md $space-sm;
+
+    @media (min-width: 615px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
+
   &__category {
-    width: 50%;
-    padding-bottom: $space-md;
-    @media (min-width: 1024px) {
-      display: flex;
-      width: 100%;
-    }
+    border-top: 2px solid rgba($color-highlight, 0.55);
+    padding-top: $space-xxs;
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+
     h3 {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 54px;
-      font-size: $fs-ms;
-      transform: translateY(550px);
-      opacity: 0;
-      @media (min-width: 1024px) {
-        text-align: left;
-        max-width: 260px;
-      }
+      font-size: $fs-rg;
+      margin-bottom: $space-xxs;
+      text-align: left;
     }
+
     ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
       list-style-type: none;
-      margin-top: $space-xxs;
       padding-left: 0;
-      transform: translateX(-270px);
-      opacity: 0;
-      @media (min-width: 1024px) {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: right;
-      }
+
       li {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        font-size: $fs-sm;
-        padding-bottom: $space-xxs;
-        @media (min-width: 1024px) {
-          width: 32%;
-        }
-        span {
-          width: 100%;
-          font-size: $fs-xs;
-          font-family: $font-secondary;
-          color: $color-text-secondary;
-        }
+        padding: 0.3rem 0.7rem;
+        border: 1px solid rgba($color-text-secondary, 0.3);
+        border-radius: 6px;
+        font-family: $font-secondary;
+        font-size: $fs-xs;
+        color: $color-text-secondary;
       }
     }
-    &:last-child {
-      ul {
-        transform: translateX(270px);
-      }
-    }
-    @media (min-width: 1024px) {
-      h3,
-      ul,
-      &:last-child ul {
-        animation: none;
-        transform: none;
-        opacity: 1;
-      }
-    }
-  }
-  &.in-view &__category {
-    h3 {
-      animation: fadeInUp 1s ease-out forwards;
-    }
-    ul {
-      animation: fadeInSide 0.5s 0.7s ease-out forwards;
-    }
-  }
-}
 
-@keyframes fadeInUp {
-  to {
-    transform: translateY(0);
-    opacity: 1;
+    &.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
-}
 
-@keyframes fadeInSide {
-  to {
-    transform: translateX(0);
-    opacity: 1;
+  &__extra {
+    margin-top: $space-md;
+    padding-top: $space-xs;
+    border-top: 1px solid rgba($color-text-secondary, 0.25);
+    font-family: $font-secondary;
+    font-size: $fs-xs;
+    color: $color-text-secondary;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.5s ease-out;
+
+    strong {
+      color: $color-text-primary;
+      font-weight: 600;
+    }
+
+    &.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
